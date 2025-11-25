@@ -4,8 +4,10 @@ const app=express()
 app.use("/api/routes",require("./routes/userRoutes"));
 
 
+const routes=require("./routes/blogrouter")
 app.use(express.json())
 app.use(express.urlencoded({extended:true}))
+app.use("/api/blogs",routes)
 app.get("/",(req,res)=>{
     return res.json({
         success:true,
